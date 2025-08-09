@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> My Name-portfolio</title>
+    <meta name ="description" content="pportfoliyo of your name-web designer & devloper"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com crossorigin">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg: #42e8f7; /* Deep navy blue */
+            --card: #0b1220; 
+            --muted: rgba(5, 0, 5, 0.667);
+            --accent: #6ee7b7;
+            --accent-2: #60a5fa; /* blue */
+      --glass: rgba(255,255,255,0.03);
+      --radius: 14px;
+      --max-w: 1100px;
+      --container-padding: 20px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Arial,sans-serif;
+      background:linear-gradient(180deg,var(--bg),#071026 120%);
+      color:#593078;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    .wrap{max-width:var(--max-w);margin:0 auto;padding:40px var(--container-padding)}
+
+    /* NAV */
+    header{position:sticky;top:12px;z-index:60}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;background:transparent}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:inline-grid;place-items:center;font-weight:800;color:#042027}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    nav a:hover{color:var(--accent)}
+    .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#062020;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
+
+    /* mobile nav */
+    .menu-btn{display:none;background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:8px}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:center;margin-top:28px}
+    .hero-left h1{font-size:clamp(28px,4vw,44px);margin:0 0 8px}
+    .hero-left p{margin:0 0 18px;color:var(--muted);max-width:60ch}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+
+    /* PROFILE CARD */
+    .profile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+    .avatar{width:120px;height:120px;border-radius:16px;overflow:hidden}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .meta{color:var(--muted);font-size:14px}
+
+    /* SKILLS */
+    .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .skill{background:var(--glass);padding:10px;border-radius:10px}
+    .skill h4{margin:0 0 8px;font-size:14px}
+    .bar{height:8px;background:rgba(255,255,255,0.06);border-radius:999px;overflow:hidden}
+    .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px}
+
+    /* PROJECTS */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .project{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:12px;padding:14px}
+    .project img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+    .project h3{margin:10px 0 6px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+    .project-links{display:flex;gap:8px;margin-top:10px}
+    .btn-ghost{padding:8px 10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.05);text-decoration:none;color:var(--muted);font-weight:600}
+
+    /* TESTIMONIALS */
+    .testi{display:flex;gap:12px;align-items:center}
+    .quote{font-size:14px;color:var(--muted)}
+
+    /* CONTACT */
+    form{display:grid;gap:12px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:inherit}
+    .success{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#052027;padding:10px;border-radius:10px;text-align:center}
+
+    footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .wrap{padding:20px 16px}
+      nav ul{display:none}
+      .menu-btn{display:inline-block}
+      .hero{gap:20px}
+      .projects-grid{grid-template-columns:1fr}
+      .skills{grid-template-columns:1fr}
+    }
+    <section class="hero-video">       <!-- Wrapper -->
+  
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="your-video.mp4" type="video/mp4"> <!-- Actual video file -->
+    Your browser does not support HTML5 video.     <!-- Fallback text -->
+  </video>
+  
+  <div class="hero-content">       <!-- Text + Button -->
+    <h1>Hi, I'm Rex</h1>
+    <p>Web Designer & C Programmer</p>
+    <a href="#projects" class="btn">View My Work</a>
+  </div>
+
+</section>
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">k.k</div>
+          <div>
+            <div style="font-weight:700">mis anamika</div>
+            <div style="font-size:12px;color:var(--muted)">wab dav full stack davloper</div>
+          </div>
+        </div>
+
+        <nav>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div style="display:flex;gap:12px;align-items:center">
+          <a class="cta" href="#contact">Hire Me</a>
+          <button class="menu-btn" id="menuBtn" aria-label="menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <h1>Hello, I'm <span style="color:var(--accent)">Mr kanhaiya kushwah</span>. I build beautiful websites & clean code.</h1>
+        <p>I design modern, responsive websites and also write efficient C programs. I focus on clarity, performance, and delightful user experiences.</p>
+        <div class="hero-actions">
+          <a class="cta" href="#projects">View Projects</a>
+          <a class="btn-ghost" href="#about">About me</a>
+        </div>
+
+        <div style="margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+          <div class="card">
+            <strong>3+</strong><div style="color:var(--muted);font-size:13px">Years experience</div>
+          </div>
+          <div class="card">
+            <strong>20+</strong><div style="color:var(--muted);font-size:13px">Projects</div>
+          </div>
+          <div class="card">
+            <strong>Open</strong><div style="color:var(--muted);font-size:13px">for freelance</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card profile">
+        <div class="avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcdef" alt="profile"></div>
+        <div style="font-weight:700">miss anamika kushwah</div>
+        <div class="meta">Web Designer • Frontend Developer • C Programmer</div>
+        <div style="display:flex;gap:8px">
+          <a class="btn-ghost" href="#contact">Contact</a>
+          <a class="btn-ghost" href="#projects">Projects</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="margin-top:28px">
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start">
+        <div>
+          <h2>About me</h2>
+          <p style="color:var(--muted);max-width:60ch">I am a web designer and developer who loves building clean interfaces and readable code. I also enjoy solving algorithmic problems in C. I focus on making websites that are accessible, fast, and easy to maintain.</p>
+
+          <h3 style="margin-top:18px">Skills</h3>
+          <div class="skills">
+            <div class="skill">
+              <h4>HTML & CSS</h4>
+              <div class="bar"><i style="width:95%"></i></div>
+            </div>
+            <div class="skill">
+              <h4>JavaScript</h4>
+              <div class="bar"><i style="width:78%"></i></div>
+            </div>
+            <div class="skill">
+              <h4>C Programming</h4>
+              <div class="bar"><i style="width:88%"></i></div>
+            </div>
+            <div class="skill">
+              <h4>Figma & Design</h4>
+              <div class="bar"><i style="width:70%"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Facts</h3>
+          <ul style="color:var(--muted);padding-left:18px;margin:8px 0">
+            <li>Available for freelance work</li>
+            <li>Based in India</li>
+            <li>Open-source contributor</li>
+          </ul>
+          <a class="cta" href="#contact" style="display:inline-block;margin-top:8px">Let's talk</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" style="margin-top:28px">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=ghijkl" alt="project 1">
+          <h3>Project One</h3>
+          <p>Landing page for a SaaS product. Built with HTML/CSS and vanilla JS.</p>
+          <div class="project-links">
+            <a class="btn-ghost" href="#">Live</a>
+            <a class="btn-ghost" href="#">Source</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1509223197845-458d87318791?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=mnopqr" alt="project 2">
+          <h3>Project Two</h3>
+          <p>Portfolio website for an illustrator. Responsive and accessible.</p>
+          <div class="project-links">
+            <a class="btn-ghost" href="#">Live</a>
+            <a class="btn-ghost" href="#">Source</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=stuvwx" alt="project 3">
+          <h3>Project Three</h3>
+          <p>Small e-commerce demo with cart UI. Built using static HTML and local storage for demo.</p>
+          <div class="project-links">
+            <a class="btn-ghost" href="#">Live</a>
+            <a class="btn-ghost" href="#">Source</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section style="margin-top:28px">
+      <h2>Testimonials</h2>
+      <div class="card" style="margin-top:12px">
+        <div class="testi">
+          <div style="width:64px;height:64px;border-radius:10px;overflow:hidden"><img src="https://images.unsplash.com/photo-1545996124-5f0a2f7f3e6b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=aaaaaa" alt="client" style="width:100%;height:100%;object-fit:cover"></div>
+          <div>
+            <div style="font-weight:700">Client Name</div>
+            <div class="quote">"Great work — delivered fast and the results were exactly what we needed."</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:28px">
+      <h2>Contact</h2>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start;margin-top:12px">
+        <form id="contactForm" class="card" novalidate>
+          <input id="name" type="text" placeholder="Your name" required>
+          <input id="email" type="email" placeholder="Your email" required>
+          <textarea id="message" rows="6" placeholder="Your message" required></textarea>
+          <button type="submit" class="cta">Send Message</button>
+          <div id="formMsg" style="display:none;margin-top:12px" role="status"></div>
+        </form>
+
+        <aside class="card">
+          <h3>Get in touch</h3>
+          <p style="color:var(--muted)">Email: <a href="mailto:you@example.com" style="color:var(--accent)">you@example.com</a></p>
+          <p style="color:var(--muted)">Location: India</p>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <a class="btn-ghost" href="#">GitHub</a>
+            <a class="btn-ghost" href="#">LinkedIn</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div style="margin-top:28px">© <span id="year"></span> Your Name — Built with ❤️</div>
+    </footer>
+  </div>
+
+  <script>
+    // Mobile menu toggle (simple)
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn && menuBtn.addEventListener('click', ()=>{
+      const ul = document.querySelector('nav ul');
+      if(!ul) return;
+      if(ul.style.display === 'flex') ul.style.display = 'none';
+      else ul.style.display = 'flex';
+    });
+
+    // Contact form sample behaviour (no backend) — shows success message
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    form && form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        formMsg.style.display = 'block';
+        formMsg.className = '';
+        formMsg.textContent = 'Please fill all fields.';
+        formMsg.style.color = '#ffd2d2';
+        return;
+      }
+      // Simulate success
+      formMsg.style.display = 'block';
+      formMsg.className = 'success';
+      formMsg.textContent = 'Thanks! Your message has been received (demo).';
+      form.reset();
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
+        }
+    </style>">
+</head>
+<body>
+    
+</body>
+</html>
